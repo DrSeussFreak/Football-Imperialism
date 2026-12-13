@@ -1,0 +1,6 @@
+{
+  "name": "Gridiron Empire",
+  "description": "An American football strategy and action game combining playable Madden-style gridiron matches with an interactive US NFL Imperialism territory conquest campaign.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
