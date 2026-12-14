@@ -14,6 +14,7 @@ import { NFL_TEAMS } from '../data/nflTeams';
 import { POWER_EFFECT_MAP } from '../data/powerEffects';
 import { NFLTeam, PowerEffectDef, RosterPlayer, USMapData } from '../types/game';
 import { soundEngine } from '../utils/soundEngine';
+import { BRAND_LOGO_SRC, BrandLogo } from './BrandLogo';
 import { TeamCrest } from './TeamCrest';
 
 export type SpinnerMode = 'TARGET' | 'FRANCHISE';
@@ -273,9 +274,7 @@ export const ImperialismSpinner: React.FC<ImperialismSpinnerProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-white/10 bg-[#111A2B] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400">
-              <Dices className="w-5 h-5" />
-            </div>
+            <BrandLogo size={38} />
             <div>
               <h2 className="font-display text-lg font-bold text-white leading-tight">
                 {mode === 'TARGET' ? 'Border Target Spinner' : '32-Team NFL Wheel'}
@@ -452,7 +451,12 @@ export const ImperialismSpinner: React.FC<ImperialismSpinnerProps> = ({
                     )}
                   </g>
 
-                  {/* Center Spin Hub */}
+                  {/* Center Spin Hub with Football Imperialism Emblem */}
+                  <defs>
+                    <clipPath id="spinner-hub-logo-clip">
+                      <circle cx={cx} cy={cy} r="36" />
+                    </clipPath>
+                  </defs>
                   <g
                     onClick={spinWheel}
                     className={spinning ? 'cursor-wait' : 'cursor-pointer'}
@@ -462,20 +466,33 @@ export const ImperialismSpinner: React.FC<ImperialismSpinnerProps> = ({
                     <circle
                       cx={cx}
                       cy={cy}
-                      r="38"
-                      fill="#0F172A"
+                      r="39"
+                      fill="#0B111B"
                       stroke="#F59E0B"
                       strokeWidth="4"
                     />
+                    <image
+                      href={BRAND_LOGO_SRC}
+                      x={cx - 36}
+                      y={cy - 36}
+                      width="72"
+                      height="72"
+                      preserveAspectRatio="xMidYMid slice"
+                      clipPath="url(#spinner-hub-logo-clip)"
+                      opacity="0.72"
+                    />
+                    <circle cx={cx} cy={cy} r="36" fill="rgba(11, 17, 27, 0.45)" />
                     <text
                       x={cx}
                       y={cy}
                       textAnchor="middle"
                       dominantBaseline="central"
-                      fill="#FBBF24"
-                      fontSize="12"
-                      fontWeight="800"
+                      fill="#FDE047"
+                      fontSize="13"
+                      fontWeight="900"
+                      letterSpacing="0.08em"
                       className="font-display select-none"
+                      style={{ textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}
                     >
                       {spinning ? '...' : 'SPIN'}
                     </text>

@@ -1313,9 +1313,9 @@ export default function App() {
             }}
             className="flex items-center gap-2 sm:gap-2.5 font-display text-lg sm:text-2xl font-extrabold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer hover:text-amber-400 transition-colors"
           >
-            <BrandLogo size={32} />
+            <BrandLogo size={36} />
             <span className="hidden sm:inline">FOOTBALL IMPERIALISM</span>
-            <span className="sm:hidden">GRIDIRON</span>
+            <span className="sm:hidden">IMPERIALISM</span>
           </button>
 
           {/* Zone 2: 5 Clean Single-line Text Navigation Links */}
@@ -2657,9 +2657,7 @@ export default function App() {
           <div className="w-full max-w-md rounded-2xl bg-[#111A2B] border border-white/15 shadow-2xl p-6 space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-center text-rose-300 shrink-0">
-                  <RotateCcw className="w-5 h-5" />
-                </div>
+                <BrandLogo size={42} rounded="xl" className="border-amber-400/40 shadow-md" />
                 <div>
                   <h2
                     id="restart-game-title"

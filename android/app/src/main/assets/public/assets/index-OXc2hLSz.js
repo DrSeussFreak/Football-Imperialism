@@ -12213,47 +12213,71 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // src/components/BrandLogo.tsx
 var import_client = require_client();
 var import_jsx_runtime = require_jsx_runtime();
-var LOGO_SRC = "/src/assets/images/gridiron_empire_logo_1797133105835.jpg";
-var BrandLogo = ({ size = 40, className = "" }) => {
+var BRAND_LOGO_SRC = "/src/assets/images/football_imperialism_logo_1797259637867.jpg";
+var RADIUS_CLASS = {
+	md: "rounded-md",
+	lg: "rounded-lg",
+	xl: "rounded-xl",
+	full: "rounded-full"
+};
+var BrandLogo = ({ size = 40, rounded = "lg", className = "" }) => {
 	const [failed, setFailed] = (0, import_react.useState)(false);
+	const radius = RADIUS_CLASS[rounded];
 	if (failed) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 		width: size,
 		height: size,
-		viewBox: "0 0 48 48",
-		className: `shrink-0 ${className}`,
+		viewBox: "0 0 64 64",
+		className: `shrink-0 ${radius} ${className}`,
 		"aria-label": "Football Imperialism emblem",
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				width: "64",
+				height: "64",
+				rx: "12",
+				fill: "#0B111B"
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M24 3 L42 10 L42 24 C42 34.5 34.2 42 24 45.5 C13.8 42 6 34.5 6 24 L6 10 Z",
-				fill: "#0B111B",
+				d: "M21 18 L24 9 L30 14 L32 7 L34 14 L40 9 L43 18 Z",
+				fill: "#EAB308",
+				stroke: "#FDE047",
+				strokeWidth: "1.2",
+				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M14 20 L50 20 L50 36 C50 47.5 41.5 55 32 58.5 C22.5 55 14 47.5 14 36 Z",
+				fill: "#111A2B",
 				stroke: "#EAB308",
-				strokeWidth: "2.5"
+				strokeWidth: "2.6"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-				cx: "24",
-				cy: "25",
-				rx: "8",
-				ry: "12",
-				fill: "#EAB308"
+				cx: "32",
+				cy: "37",
+				rx: "9",
+				ry: "13",
+				transform: "rotate(28 32 37)",
+				fill: "#1E293B",
+				stroke: "#EAB308",
+				strokeWidth: "2"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
-				x1: "24",
-				y1: "18",
-				x2: "24",
-				y2: "32",
-				stroke: "#0B111B",
-				strokeWidth: "2"
+				x1: "28.5",
+				y1: "31",
+				x2: "35.5",
+				y2: "43",
+				stroke: "#FACC15",
+				strokeWidth: "2",
+				strokeLinecap: "round"
 			})
 		]
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-		src: LOGO_SRC,
-		alt: "Football Imperialism crest logo",
+		src: BRAND_LOGO_SRC,
+		alt: "Football Imperialism crowned shield logo",
 		width: size,
 		height: size,
 		referrerPolicy: "no-referrer",
 		onError: () => setFailed(true),
-		className: `shrink-0 rounded-lg object-cover border border-amber-400/25 ${className}`,
+		className: `shrink-0 ${radius} object-cover border border-amber-400/35 shadow-sm bg-[#0B111B] ${className}`,
 		style: {
 			width: size,
 			height: size
@@ -61752,8 +61776,18 @@ var ImperialismMap = ({ mapData, ownership, playerTeamId, attackableIds, selecte
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "pointer-events-none hidden sm:flex items-center gap-3.5 absolute bottom-3 right-3 bg-[#0B111B]/90 border border-white/10 rounded-lg px-3 py-1.5 text-[11px] text-slate-300",
+				className: "pointer-events-none hidden sm:flex items-center gap-3.5 absolute bottom-3 right-3 bg-[#0B111B]/92 border border-white/10 rounded-lg px-3 py-1.5 text-[11px] text-slate-300 shadow-lg",
 				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "flex items-center gap-1.5 pr-2.5 border-r border-white/10",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+							size: 20,
+							rounded: "md"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-display font-bold tracking-wide text-amber-300 text-xs",
+							children: "IMPERIALISM"
+						})]
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "flex items-center gap-1.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-[#F8FAFC] border border-slate-400" }), "Unclaimed"]
@@ -62281,10 +62315,7 @@ var ImperialismSpinner = ({ initialMode = "TARGET", mapData, ownership, playerTe
 				className: "px-6 py-4 border-b border-white/10 bg-[#111A2B] flex flex-wrap items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dices, { className: "w-5 h-5" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, { size: 38 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "font-display text-lg font-bold text-white leading-tight",
 						children: mode === "TARGET" ? "Border Target Spinner" : "32-Team NFL Wheel"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -62429,29 +62460,58 @@ var ImperialismSpinner = ({ initialMode = "TARGET", mapData, ownership, playerTe
 										})] }, slice.id);
 									})
 								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("clipPath", {
+									id: "spinner-hub-logo-clip",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+										cx,
+										cy,
+										r: "36"
+									})
+								}) }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
 									onClick: spinWheel,
 									className: spinning ? "cursor-wait" : "cursor-pointer",
 									role: "button",
 									"aria-label": "Spin the wheel",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-										cx,
-										cy,
-										r: "38",
-										fill: "#0F172A",
-										stroke: "#F59E0B",
-										strokeWidth: "4"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
-										x: cx,
-										y: cy,
-										textAnchor: "middle",
-										dominantBaseline: "central",
-										fill: "#FBBF24",
-										fontSize: "12",
-										fontWeight: "800",
-										className: "font-display select-none",
-										children: spinning ? "..." : "SPIN"
-									})]
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx,
+											cy,
+											r: "39",
+											fill: "#0B111B",
+											stroke: "#F59E0B",
+											strokeWidth: "4"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("image", {
+											href: BRAND_LOGO_SRC,
+											x: 174,
+											y: 174,
+											width: "72",
+											height: "72",
+											preserveAspectRatio: "xMidYMid slice",
+											clipPath: "url(#spinner-hub-logo-clip)",
+											opacity: "0.72"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx,
+											cy,
+											r: "36",
+											fill: "rgba(11, 17, 27, 0.45)"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+											x: cx,
+											y: cy,
+											textAnchor: "middle",
+											dominantBaseline: "central",
+											fill: "#FDE047",
+											fontSize: "13",
+											fontWeight: "900",
+											letterSpacing: "0.08em",
+											className: "font-display select-none",
+											style: { textShadow: "0 2px 6px rgba(0,0,0,0.95)" },
+											children: spinning ? "..." : "SPIN"
+										})
+									]
 								})
 							]
 						})]
@@ -102535,7 +102595,26 @@ var OutputPass = class extends Pass {
 var stadium_crowd_stands_1797177000356_default = "/assets/stadium_crowd_stands_1797177000356-D5moBtaQ.jpg";
 // src/assets/images/grass_turf_closeup_1797177003046.jpg
 var grass_turf_closeup_1797177003046_default = "/assets/grass_turf_closeup_1797177003046-BjXncNlU.jpg";
+// src/assets/images/football_imperialism_logo_1797259637867.jpg
+var football_imperialism_logo_1797259637867_default = "/assets/football_imperialism_logo_1797259637867-DOpsXY3u.jpg";
 // src/utils/stadium3DEngine.ts
+var cachedBrandLogoImg = null;
+var brandLogoListeners = [];
+function getBrandLogoImage(onReady) {
+	if (cachedBrandLogoImg && cachedBrandLogoImg.complete && cachedBrandLogoImg.naturalWidth > 0) return cachedBrandLogoImg;
+	if (onReady) brandLogoListeners.push(onReady);
+	if (!cachedBrandLogoImg && typeof Image !== "undefined") {
+		const img = new Image();
+		img.crossOrigin = "anonymous";
+		img.onload = () => {
+			const list = brandLogoListeners.splice(0, brandLogoListeners.length);
+			for (const cb of list) cb(img);
+		};
+		img.src = football_imperialism_logo_1797259637867_default;
+		cachedBrandLogoImg = img;
+	}
+	return null;
+}
 var FIELD_WIDTH$1 = 53.3;
 var HALF_FIELD_W = FIELD_WIDTH$1 / 2;
 var MAX_PARTICLES = 96;
@@ -102961,47 +103040,63 @@ function createRibbonBoardTexture(playerTeam, opponentTeam) {
 	canvas.width = 1024;
 	canvas.height = 64;
 	const ctx = canvas.getContext("2d");
-	ctx.fillStyle = "#0a0d13";
-	ctx.fillRect(0, 0, 1024, 64);
-	const segments = [
-		{
-			bg: playerTeam.primaryColor,
-			fg: "#F8FAFC",
-			text: `${playerTeam.city.toUpperCase()} ${playerTeam.name.toUpperCase()}`
-		},
-		{
-			bg: "#131822",
-			fg: "#D4B26A",
-			text: "PRIMETIME FOOTBALL"
-		},
-		{
-			bg: opponentTeam.primaryColor,
-			fg: "#F8FAFC",
-			text: `${opponentTeam.city.toUpperCase()} ${opponentTeam.name.toUpperCase()}`
-		},
-		{
-			bg: "#131822",
-			fg: "#CBD5E1",
-			text: "NFL IMPERIALISM"
+	const drawRibbon = (logoImg) => {
+		ctx.fillStyle = "#0a0d13";
+		ctx.fillRect(0, 0, 1024, 64);
+		const segments = [
+			{
+				bg: playerTeam.primaryColor,
+				fg: "#F8FAFC",
+				text: `${playerTeam.city.toUpperCase()} ${playerTeam.name.toUpperCase()}`,
+				brand: false
+			},
+			{
+				bg: "#0B111B",
+				fg: "#FACC15",
+				text: "FOOTBALL IMPERIALISM",
+				brand: true
+			},
+			{
+				bg: opponentTeam.primaryColor,
+				fg: "#F8FAFC",
+				text: `${opponentTeam.city.toUpperCase()} ${opponentTeam.name.toUpperCase()}`,
+				brand: false
+			},
+			{
+				bg: "#0B111B",
+				fg: "#E2E8F0",
+				text: "FOOTBALL IMPERIALISM",
+				brand: true
+			}
+		];
+		const segW = 256;
+		ctx.font = "800 20px \"Barlow Condensed\", \"Impact\", sans-serif";
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		for (let i = 0; i < segments.length; i++) {
+			const seg = segments[i];
+			ctx.fillStyle = seg.bg;
+			ctx.globalAlpha = seg.brand ? .96 : .78;
+			ctx.fillRect(i * segW + 2, 6, 252, 52);
+			ctx.globalAlpha = 1;
+			if (seg.brand && logoImg) {
+				ctx.drawImage(logoImg, i * segW + 10, 10, 44, 44);
+				ctx.fillStyle = seg.fg;
+				ctx.fillText(seg.text, i * segW + 148, 33);
+			} else {
+				ctx.fillStyle = seg.fg;
+				ctx.fillText(seg.text, i * segW + segW / 2, 33);
+			}
 		}
-	];
-	const segW = 256;
-	ctx.font = "800 22px \"Barlow Condensed\", \"Impact\", sans-serif";
-	ctx.textAlign = "center";
-	ctx.textBaseline = "middle";
-	for (let i = 0; i < segments.length; i++) {
-		const seg = segments[i];
-		ctx.fillStyle = seg.bg;
-		ctx.globalAlpha = .78;
-		ctx.fillRect(i * segW + 2, 6, 252, 52);
-		ctx.globalAlpha = 1;
-		ctx.fillStyle = seg.fg;
-		ctx.fillText(seg.text, i * segW + segW / 2, 33);
-	}
+	};
 	const tex = new CanvasTexture(canvas);
 	tex.colorSpace = SRGBColorSpace;
 	tex.wrapS = RepeatWrapping;
 	tex.repeat.set(3, 1);
+	drawRibbon(getBrandLogoImage((img) => {
+		drawRibbon(img);
+		tex.needsUpdate = true;
+	}));
 	tex.needsUpdate = true;
 	return tex;
 }
@@ -103188,6 +103283,10 @@ function createScoreboardCanvasTexture(playerTeam, opponentTeam, playerScore, op
 	canvas.height = 192;
 	const tex = new CanvasTexture(canvas);
 	tex.colorSpace = SRGBColorSpace;
+	getBrandLogoImage(() => {
+		drawScoreboard(canvas, playerTeam, opponentTeam, playerScore, opponentScore, quarter, clockSeconds);
+		tex.needsUpdate = true;
+	});
 	drawScoreboard(canvas, playerTeam, opponentTeam, playerScore, opponentScore, quarter, clockSeconds);
 	tex.needsUpdate = true;
 	return {
@@ -103217,14 +103316,16 @@ function drawScoreboard(canvas, playerTeam, opponentTeam, playerScore, opponentS
 	ctx.fillText(opponentTeam.abbr, 407, 62);
 	ctx.font = "900 72px \"JetBrains Mono\", monospace";
 	ctx.fillText(String(opponentScore), 407, 142);
+	const logoImg = getBrandLogoImage();
+	if (logoImg) ctx.drawImage(logoImg, 224, 14, 64, 64);
 	ctx.fillStyle = "#eab308";
-	ctx.font = "900 32px \"Barlow Condensed\", sans-serif";
-	ctx.fillText(quarter <= 4 ? `Q${quarter}` : "OT", 256, 72);
+	ctx.font = "900 28px \"Barlow Condensed\", sans-serif";
+	ctx.fillText(quarter <= 4 ? `Q${quarter}` : "OT", 256, logoImg ? 108 : 72);
 	const s = Math.max(0, Math.ceil(clockSeconds));
 	const clk = `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, "0")}`;
 	ctx.fillStyle = "#F8FAFC";
-	ctx.font = "800 36px \"JetBrains Mono\", monospace";
-	ctx.fillText(clk, 256, 134);
+	ctx.font = "800 34px \"JetBrains Mono\", monospace";
+	ctx.fillText(clk, 256, logoImg ? 156 : 134);
 }
 var Stadium3DEngine = class {
 	constructor(container, playerTeam, opponentTeam) {
@@ -107513,8 +107614,12 @@ var MaddenField = ({ playerTeam, opponentTeam, playerEffects = [], opponentEffec
 				className: "max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 sm:gap-5",
+						className: "flex items-center gap-3 sm:gap-4",
 						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+								size: 34,
+								className: "hidden sm:block border-amber-400/40"
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2.5",
 								children: [
@@ -107797,6 +107902,14 @@ var MaddenField = ({ playerTeam, opponentTeam, playerEffects = [], opponentEffec
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center bg-[#070C16]/92 border border-white/15 rounded-md overflow-hidden shadow-2xl text-xs",
 								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex items-center justify-center px-2 py-1 bg-[#0B111B] border-r border-white/15",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+											size: 24,
+											rounded: "md",
+											className: "border-amber-400/40"
+										})
+									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center gap-2 px-3 py-1.5 font-display font-extrabold text-sm tracking-wide text-white",
 										style: { backgroundColor: playerTeam.primaryColor },
@@ -107862,9 +107975,15 @@ var MaddenField = ({ playerTeam, opponentTeam, playerEffects = [], opponentEffec
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center justify-between mb-1",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-											className: "font-display text-2xl font-extrabold text-amber-400 tracking-wide uppercase",
-											children: "SuperSim Match"
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+												size: 28,
+												rounded: "md"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+												className: "font-display text-2xl font-extrabold text-amber-400 tracking-wide uppercase",
+												children: "SuperSim Match"
+											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "text-xs font-mono-num text-slate-300",
 											children: [
@@ -108557,9 +108676,10 @@ var PWAInstallButton = () => {
 					className: "flex items-start justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-300 shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-5 h-5" })
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+							size: 44,
+							rounded: "xl",
+							className: "shadow-md border-amber-400/45"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 							id: "pwa-install-title",
 							className: "font-display text-2xl font-extrabold text-white tracking-wide",
@@ -109049,19 +109169,32 @@ var VictoryModal = ({ campaign, playerTeam, isVictory, onStartNew }) => {
 			className: "bg-[#121C2D] border border-amber-400/35 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "md:col-span-5 relative bg-[#0B111B] flex items-center justify-center min-h-[240px]",
-				children: [!imgErr ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: TROPHY_IMG,
-					alt: "Football Imperialism Championship Trophy",
-					referrerPolicy: "no-referrer",
-					onError: () => setImgErr(true),
-					className: "w-full h-full object-cover"
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-8 flex flex-col items-center justify-center text-amber-400",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-16 h-16 mb-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-display text-xl font-bold text-white",
-						children: "IMPERIAL CUP"
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-t from-[#121C2D] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#121C2D]" })]
+				children: [
+					!imgErr ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: TROPHY_IMG,
+						alt: "Football Imperialism Championship Trophy",
+						referrerPolicy: "no-referrer",
+						onError: () => setImgErr(true),
+						className: "w-full h-full object-cover"
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-8 flex flex-col items-center justify-center text-amber-400",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-16 h-16 mb-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-display text-xl font-bold text-white",
+							children: "IMPERIAL CUP"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-t from-[#121C2D] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#121C2D]" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "absolute top-3.5 left-3.5 z-10 flex items-center gap-2 bg-[#0B111B]/85 backdrop-blur-sm border border-amber-400/35 rounded-lg px-2 py-1.5 shadow-lg",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+							size: 28,
+							rounded: "md"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-display text-xs font-bold tracking-wider text-amber-300",
+							children: "FOOTBALL IMPERIALISM"
+						})]
+					})
+				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "md:col-span-7 p-6 sm:p-8 flex flex-col justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
@@ -110910,14 +111043,14 @@ function App() {
 							},
 							className: "flex items-center gap-2 sm:gap-2.5 font-display text-lg sm:text-2xl font-extrabold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer hover:text-amber-400 transition-colors",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, { size: 32 }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, { size: 36 }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "hidden sm:inline",
 									children: "FOOTBALL IMPERIALISM"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "sm:hidden",
-									children: "GRIDIRON"
+									children: "IMPERIALISM"
 								})
 							]
 						}),
@@ -112345,9 +112478,10 @@ function App() {
 							className: "flex items-start justify-between gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-center text-rose-300 shrink-0",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-5 h-5" })
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+									size: 42,
+									rounded: "xl",
+									className: "border-amber-400/40 shadow-md"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 									id: "restart-game-title",
 									className: "font-display text-2xl font-extrabold text-white tracking-wide",

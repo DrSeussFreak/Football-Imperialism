@@ -8,6 +8,27 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { NFLTeam, RoutePoint } from '../types/game';
 import stadiumCrowdUrl from '../assets/images/stadium_crowd_stands_1797177000356.jpg';
 import grassTurfUrl from '../assets/images/grass_turf_closeup_1797177003046.jpg';
+import brandLogoUrl from '../assets/images/football_imperialism_logo_1797259637867.jpg';
+
+let cachedBrandLogoImg: HTMLImageElement | null = null;
+const brandLogoListeners: Array<(img: HTMLImageElement) => void> = [];
+function getBrandLogoImage(onReady?: (img: HTMLImageElement) => void): HTMLImageElement | null {
+  if (cachedBrandLogoImg && cachedBrandLogoImg.complete && cachedBrandLogoImg.naturalWidth > 0) {
+    return cachedBrandLogoImg;
+  }
+  if (onReady) brandLogoListeners.push(onReady);
+  if (!cachedBrandLogoImg && typeof Image !== 'undefined') {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const list = brandLogoListeners.splice(0, brandLogoListeners.length);
+      for (const cb of list) cb(img);
+    };
+    img.src = brandLogoUrl;
+    cachedBrandLogoImg = img;
+  }
+  return null;
+}
 
 export type CameraMode3D = 'BEHIND_QB' | 'BROADCAST';
 
@@ -583,34 +604,48 @@ function createRibbonBoardTexture(playerTeam: NFLTeam, opponentTeam: NFLTeam): T
   canvas.height = 64;
   const ctx = canvas.getContext('2d')!;
 
-  ctx.fillStyle = '#0a0d13';
-  ctx.fillRect(0, 0, 1024, 64);
+  const drawRibbon = (logoImg: HTMLImageElement | null) => {
+    ctx.fillStyle = '#0a0d13';
+    ctx.fillRect(0, 0, 1024, 64);
 
-  const segments = [
-    { bg: playerTeam.primaryColor, fg: '#F8FAFC', text: `${playerTeam.city.toUpperCase()} ${playerTeam.name.toUpperCase()}` },
-    { bg: '#131822', fg: '#D4B26A', text: 'PRIMETIME FOOTBALL' },
-    { bg: opponentTeam.primaryColor, fg: '#F8FAFC', text: `${opponentTeam.city.toUpperCase()} ${opponentTeam.name.toUpperCase()}` },
-    { bg: '#131822', fg: '#CBD5E1', text: 'NFL IMPERIALISM' },
-  ];
+    const segments = [
+      { bg: playerTeam.primaryColor, fg: '#F8FAFC', text: `${playerTeam.city.toUpperCase()} ${playerTeam.name.toUpperCase()}`, brand: false },
+      { bg: '#0B111B', fg: '#FACC15', text: 'FOOTBALL IMPERIALISM', brand: true },
+      { bg: opponentTeam.primaryColor, fg: '#F8FAFC', text: `${opponentTeam.city.toUpperCase()} ${opponentTeam.name.toUpperCase()}`, brand: false },
+      { bg: '#0B111B', fg: '#E2E8F0', text: 'FOOTBALL IMPERIALISM', brand: true },
+    ];
 
-  const segW = 256;
-  ctx.font = '800 22px "Barlow Condensed", "Impact", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i < segments.length; i++) {
-    const seg = segments[i];
-    ctx.fillStyle = seg.bg;
-    ctx.globalAlpha = 0.78;
-    ctx.fillRect(i * segW + 2, 6, segW - 4, 52);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = seg.fg;
-    ctx.fillText(seg.text, i * segW + segW / 2, 33);
-  }
+    const segW = 256;
+    ctx.font = '800 20px "Barlow Condensed", "Impact", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i];
+      ctx.fillStyle = seg.bg;
+      ctx.globalAlpha = seg.brand ? 0.96 : 0.78;
+      ctx.fillRect(i * segW + 2, 6, segW - 4, 52);
+      ctx.globalAlpha = 1;
+      if (seg.brand && logoImg) {
+        ctx.drawImage(logoImg, i * segW + 10, 10, 44, 44);
+        ctx.fillStyle = seg.fg;
+        ctx.fillText(seg.text, i * segW + 148, 33);
+      } else {
+        ctx.fillStyle = seg.fg;
+        ctx.fillText(seg.text, i * segW + segW / 2, 33);
+      }
+    }
+  };
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
   tex.repeat.set(3, 1);
+
+  const existingLogo = getBrandLogoImage((img) => {
+    drawRibbon(img);
+    tex.needsUpdate = true;
+  });
+  drawRibbon(existingLogo);
   tex.needsUpdate = true;
   return tex;
 }
@@ -860,6 +895,11 @@ function createScoreboardCanvasTexture(
   canvas.height = 192;
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  const existingLogo = getBrandLogoImage(() => {
+    drawScoreboard(canvas, playerTeam, opponentTeam, playerScore, opponentScore, quarter, clockSeconds);
+    tex.needsUpdate = true;
+  });
+  void existingLogo;
   drawScoreboard(canvas, playerTeam, opponentTeam, playerScore, opponentScore, quarter, clockSeconds);
   tex.needsUpdate = true;
   return { canvas, tex };
@@ -899,17 +939,22 @@ function drawScoreboard(
   ctx.font = '900 72px "JetBrains Mono", monospace';
   ctx.fillText(String(opponentScore), 407, 142);
 
+  const logoImg = getBrandLogoImage();
+  if (logoImg) {
+    ctx.drawImage(logoImg, 224, 14, 64, 64);
+  }
+
   ctx.fillStyle = '#eab308';
-  ctx.font = '900 32px "Barlow Condensed", sans-serif';
-  ctx.fillText(quarter <= 4 ? `Q${quarter}` : 'OT', 256, 72);
+  ctx.font = '900 28px "Barlow Condensed", sans-serif';
+  ctx.fillText(quarter <= 4 ? `Q${quarter}` : 'OT', 256, logoImg ? 108 : 72);
 
   const s = Math.max(0, Math.ceil(clockSeconds));
   const mins = Math.floor(s / 60);
   const rem = s % 60;
   const clk = `${mins}:${rem.toString().padStart(2, '0')}`;
   ctx.fillStyle = '#F8FAFC';
-  ctx.font = '800 36px "JetBrains Mono", monospace';
-  ctx.fillText(clk, 256, 134);
+  ctx.font = '800 34px "JetBrains Mono", monospace';
+  ctx.fillText(clk, 256, logoImg ? 156 : 134);
 }
 
 interface HumanPlayerRig3D {

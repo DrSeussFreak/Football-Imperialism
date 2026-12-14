@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { RotateCcw, Trophy } from 'lucide-react';
 import { CampaignState, NFLTeam } from '../types/game';
 import { soundEngine } from '../utils/soundEngine';
+import { BrandLogo } from './BrandLogo';
 import { TeamCrest } from './TeamCrest';
 
 const TROPHY_IMG = '/src/assets/images/trophy_imperial_cup_1797132573396.jpg';
@@ -41,6 +42,12 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#121C2D] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#121C2D]" />
+          <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-2 bg-[#0B111B]/85 backdrop-blur-sm border border-amber-400/35 rounded-lg px-2 py-1.5 shadow-lg">
+            <BrandLogo size={28} rounded="md" />
+            <span className="font-display text-xs font-bold tracking-wider text-amber-300">
+              FOOTBALL IMPERIALISM
+            </span>
+          </div>
         </div>
 
         {/* Right Campaign Verdict */}

@@ -18,6 +18,7 @@ import {
 import { soundEngine } from '../utils/soundEngine';
 import { CameraMode3D, Stadium3DEngine } from '../utils/stadium3DEngine';
 import { AndroidTouchControls } from './AndroidTouchControls';
+import { BrandLogo } from './BrandLogo';
 import { TeamCrest } from './TeamCrest';
 
 interface MaddenFieldProps {
@@ -2818,7 +2819,8 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
       <header className="border-b border-white/10 bg-[#0E1624] px-4 lg:px-6 py-3">
         <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4">
           {/* Scorebug Matchup */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <BrandLogo size={34} className="hidden sm:block border-amber-400/40" />
             <div className="flex items-center gap-2.5">
               <TeamCrest team={playerTeam} size={34} />
               <div>
@@ -3096,6 +3098,9 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
           {phase !== 'GAME_OVER' && phase !== 'PAT_CHOICE' && phase !== 'KICK_METER' && (
             <div className="pointer-events-none absolute bottom-3 inset-x-0 flex justify-center px-3">
               <div className="flex items-center bg-[#070C16]/92 border border-white/15 rounded-md overflow-hidden shadow-2xl text-xs">
+                <div className="flex items-center justify-center px-2 py-1 bg-[#0B111B] border-r border-white/15">
+                  <BrandLogo size={24} rounded="md" className="border-amber-400/40" />
+                </div>
                 <div
                   className="flex items-center gap-2 px-3 py-1.5 font-display font-extrabold text-sm tracking-wide text-white"
                   style={{ backgroundColor: playerTeam.primaryColor }}
@@ -3149,9 +3154,12 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
             <div className="absolute inset-0 z-20 bg-[#0B111B]/86 flex items-center justify-center p-4">
               <div className="bg-[#121C2D] border border-white/15 rounded-xl p-6 max-w-md w-full shadow-2xl">
                 <div className="flex items-center justify-between mb-1">
-                  <h2 className="font-display text-2xl font-extrabold text-amber-400 tracking-wide uppercase">
-                    SuperSim Match
-                  </h2>
+                  <div className="flex items-center gap-2.5">
+                    <BrandLogo size={28} rounded="md" />
+                    <h2 className="font-display text-2xl font-extrabold text-amber-400 tracking-wide uppercase">
+                      SuperSim Match
+                    </h2>
+                  </div>
                   <span className="text-xs font-mono-num text-slate-300">
                     {playerTeam.abbr} {playerScore} – {opponentScore} {opponentTeam.abbr} · {quarter <= 4 ? `Q${quarter}` : 'OT'}
                   </span>

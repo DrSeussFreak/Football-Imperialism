@@ -3,6 +3,7 @@ import { NFL_TEAM_MAP } from '../data/nflTeams';
 import { POWER_EFFECT_MAP } from '../data/powerEffects';
 import { CampaignPhase, NFLTeam, USMapData } from '../types/game';
 import { getAttackOriginTerritory } from '../utils/usMapBuilder';
+import { BrandLogo } from './BrandLogo';
 
 export type MapDisplayMode = 'EMPIRES' | 'ORIGINAL' | 'STRENGTH';
 
@@ -413,8 +414,12 @@ export const ImperialismMap: React.FC<ImperialismMapProps> = ({
         </div>
       )}
 
-      {/* Map Legend */}
-      <div className="pointer-events-none hidden sm:flex items-center gap-3.5 absolute bottom-3 right-3 bg-[#0B111B]/90 border border-white/10 rounded-lg px-3 py-1.5 text-[11px] text-slate-300">
+      {/* Map Legend with Brand Seal */}
+      <div className="pointer-events-none hidden sm:flex items-center gap-3.5 absolute bottom-3 right-3 bg-[#0B111B]/92 border border-white/10 rounded-lg px-3 py-1.5 text-[11px] text-slate-300 shadow-lg">
+        <span className="flex items-center gap-1.5 pr-2.5 border-r border-white/10">
+          <BrandLogo size={20} rounded="md" />
+          <span className="font-display font-bold tracking-wide text-amber-300 text-xs">IMPERIALISM</span>
+        </span>
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-xs bg-[#F8FAFC] border border-slate-400" />
           Unclaimed
