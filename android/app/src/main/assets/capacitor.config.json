@@ -1,0 +1,10 @@
+{
+	"appId": "com.gridironempire.footballimperialism",
+	"appName": "Football Imperialism",
+	"webDir": "dist",
+	"android": {
+		"backgroundColor": "#0B111B",
+		"allowMixedContent": true,
+		"webContentsDebuggingEnabled": false
+	}
+}
