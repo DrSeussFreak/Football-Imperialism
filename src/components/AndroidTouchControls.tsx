@@ -36,6 +36,19 @@ interface AndroidTouchControlsProps {
 }
 
 function haptic(pattern: number | number[]) {
+  const nativeBridge =
+    typeof window !== 'undefined'
+      ? (window as unknown as { AndroidNative?: { vibrate?: (ms: number) => void } }).AndroidNative
+      : undefined;
+  if (nativeBridge && typeof nativeBridge.vibrate === 'function') {
+    try {
+      const ms = Array.isArray(pattern) ? pattern[0] ?? 18 : pattern;
+      nativeBridge.vibrate(ms);
+      return;
+    } catch {
+      // Fallback to web vibrate
+    }
+  }
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
       navigator.vibrate(pattern);

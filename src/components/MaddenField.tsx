@@ -281,7 +281,11 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
   const touchSprintRef = useRef<boolean>(false);
   const [touchControlsEnabled, setTouchControlsEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+    return (
+      navigator.userAgent.includes('FootballImperialismAndroid') ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      navigator.maxTouchPoints > 0
+    );
   });
   const [isQbWithBall, setIsQbWithBall] = useState<boolean>(false);
   const [cameraMode, setCameraMode] = useState<CameraMode3D>('BEHIND_QB');

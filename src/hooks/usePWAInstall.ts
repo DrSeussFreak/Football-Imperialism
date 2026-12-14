@@ -12,13 +12,20 @@ export function usePWAInstall() {
   const [isAndroid, setIsAndroid] = useState(false);
 
   useEffect(() => {
-    // Detect standalone mode (already installed)
+    // Detect standalone PWA mode or Native Android App wrapper
+    const rawUserAgent = window.navigator.userAgent;
+    const isNativeAndroidApp =
+      rawUserAgent.includes('FootballImperialismAndroid') ||
+      window.location.hostname === 'appassets.androidplatform.net' ||
+      Boolean((window as unknown as { AndroidNative?: unknown }).AndroidNative);
+
     const isStandalone =
+      isNativeAndroidApp ||
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true;
     setIsInstalled(isStandalone);
 
-    const userAgent = window.navigator.userAgent.toLowerCase();
+    const userAgent = rawUserAgent.toLowerCase();
     setIsIOS(/iphone|ipad|ipod/.test(userAgent));
     setIsAndroid(/android/.test(userAgent));
 

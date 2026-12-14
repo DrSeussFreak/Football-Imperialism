@@ -33,14 +33,12 @@ jobs:
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
           fi
 
-      - name: Install dependencies, build web bundle & sync Android
+      - name: Build game bundle & sync into Android assets
         run: |
           npm install --legacy-peer-deps
-          npm run build
-          npx cap sync android
+          npm run android:sync
 
       - name: Build Debug APK
-        working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace

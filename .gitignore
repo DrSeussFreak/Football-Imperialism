@@ -2,6 +2,10 @@ node_modules/
 build/
 dist/
 coverage/
+.gradle/
+local.properties
+.idea/
+*.iml
 .DS_Store
 *.log
 .env*
