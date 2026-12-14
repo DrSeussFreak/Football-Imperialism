@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import brandLogoImg from '../assets/images/football_imperialism_logo_1797259637867.jpg';
 
-export const BRAND_LOGO_SRC = '/src/assets/images/football_imperialism_logo_1797259637867.jpg';
+export const BRAND_LOGO_SRC = brandLogoImg;
 
 interface BrandLogoProps {
   size?: number;

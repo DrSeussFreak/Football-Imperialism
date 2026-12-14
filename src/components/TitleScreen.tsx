@@ -5,8 +5,9 @@ import { CampaignState, Conference, Difficulty, NFLTeam, QuarterLength } from '.
 import { soundEngine } from '../utils/soundEngine';
 import { BrandLogo } from './BrandLogo';
 import { TeamCrest } from './TeamCrest';
+import heroStadiumImg from '../assets/images/hero_stadium_night_1797132572710.jpg';
 
-const HERO_STADIUM_IMG = '/src/assets/images/hero_stadium_night_1797132572710.jpg';
+const HERO_STADIUM_IMG = heroStadiumImg;
 
 interface TitleScreenProps {
   savedCampaign: CampaignState | null;

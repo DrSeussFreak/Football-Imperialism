@@ -4,8 +4,9 @@ import { CampaignState, NFLTeam } from '../types/game';
 import { soundEngine } from '../utils/soundEngine';
 import { BrandLogo } from './BrandLogo';
 import { TeamCrest } from './TeamCrest';
+import trophyImg from '../assets/images/trophy_imperial_cup_1797132573396.jpg';
 
-const TROPHY_IMG = '/src/assets/images/trophy_imperial_cup_1797132573396.jpg';
+const TROPHY_IMG = trophyImg;
 
 interface VictoryModalProps {
   campaign: CampaignState;
