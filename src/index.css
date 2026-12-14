@@ -7,14 +7,24 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html,
   body,
   #root {
+    width: 100%;
+    max-width: 100vw;
     min-height: 100%;
+    overflow-x: clip;
     background-color: #0b111b;
     color: #f1f5f9;
     font-family: var(--font-sans);
     overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 

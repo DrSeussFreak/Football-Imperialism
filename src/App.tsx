@@ -26,8 +26,6 @@ import { BrandLogo } from './components/BrandLogo';
 import { ImperialismMap, MapDisplayMode } from './components/ImperialismMap';
 import { ImperialismSpinner, SpinnerMode } from './components/ImperialismSpinner';
 import { MaddenField } from './components/MaddenField';
-import { OfflineIndicator } from './components/OfflineIndicator';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { TeamCrest } from './components/TeamCrest';
 import { TitleScreen } from './components/TitleScreen';
 import { VictoryModal } from './components/VictoryModal';
@@ -1181,14 +1179,11 @@ export default function App() {
   // Render Title Screen
   if (phase === 'TITLE_MENU' || !campaign) {
     return (
-      <>
-        <TitleScreen
-          savedCampaign={savedCampaign}
-          onStartNewCampaign={handleStartNewCampaign}
-          onResumeCampaign={handleResumeCampaign}
-        />
-        <OfflineIndicator />
-      </>
+      <TitleScreen
+        savedCampaign={savedCampaign}
+        onStartNewCampaign={handleStartNewCampaign}
+        onResumeCampaign={handleResumeCampaign}
+      />
     );
   }
 
@@ -1300,10 +1295,10 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0B111B] text-slate-100 flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#0B111B] text-slate-100 flex flex-col">
       {/* Strict 3-Zone Top Navigation Bar */}
-      <header className="border-b border-white/10 bg-[#0E1624] px-4 sm:px-6 py-3 safe-top">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3 sm:gap-8">
+      <header className="border-b border-white/10 bg-[#0E1624] px-3 sm:px-6 py-2.5 sm:py-3 safe-top">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-8 min-w-0">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
@@ -1311,11 +1306,11 @@ export default function App() {
               soundEngine.playClick();
               setPhase('TITLE_MENU');
             }}
-            className="flex items-center gap-2 sm:gap-2.5 font-display text-lg sm:text-2xl font-extrabold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer hover:text-amber-400 transition-colors"
+            className="flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-2xl font-extrabold tracking-wide text-white whitespace-nowrap min-w-0 cursor-pointer hover:text-amber-400 transition-colors"
           >
-            <BrandLogo size={36} />
+            <BrandLogo size={32} />
             <span className="hidden sm:inline">FOOTBALL IMPERIALISM</span>
-            <span className="sm:hidden">IMPERIALISM</span>
+            <span className="sm:hidden truncate">IMPERIALISM</span>
           </button>
 
           {/* Zone 2: 5 Clean Single-line Text Navigation Links */}
@@ -1351,9 +1346,8 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Zone 3: Campaign Actions & Android/PWA Install */}
-          <div className="flex items-center gap-2 shrink-0">
-            <PWAInstallButton />
+          {/* Zone 3: Campaign Actions */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -1361,7 +1355,7 @@ export default function App() {
                 setShowRestartConfirm(true);
               }}
               title="Reset the US map and put all players back on their original NFL teams"
-              className="px-3 py-2 rounded-lg bg-rose-950/55 hover:bg-rose-900/70 text-rose-200 text-xs font-semibold border border-rose-500/35 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-rose-950/55 hover:bg-rose-900/70 text-rose-200 text-xs font-semibold border border-rose-500/35 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Restart Game</span>
@@ -1372,27 +1366,27 @@ export default function App() {
                 soundEngine.playClick();
                 setPhase('TITLE_MENU');
               }}
-              className="px-3.5 py-2 rounded-lg bg-[#1A263D] hover:bg-[#233250] text-slate-100 text-xs font-semibold border border-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-[#1A263D] hover:bg-[#233250] text-slate-100 text-xs font-semibold border border-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              New Campaign
+              New Game
             </button>
           </div>
         </div>
       </header>
 
       {/* Main 1440px War Room Workspace */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-5 flex flex-col gap-5">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-24 md:pb-5 flex flex-col gap-4 sm:gap-5 min-w-0">
         {/* Top Empire Status Bar — Instant All-32-Teams Switcher */}
-        <section className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <TeamCrest team={playerTeam} size={44} />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
+        <section className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-3.5 sm:pb-4 border-b border-white/10 min-w-0">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 w-full sm:w-auto flex-1">
+            <TeamCrest team={playerTeam} size={40} />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <select
                   value={campaign.playerTeamId}
                   onChange={(e) => handleSwitchActiveFranchise(e.target.value)}
                   aria-label="Switch active controlled NFL team"
-                  className="bg-[#111A2B] hover:bg-[#162238] border border-amber-400/45 rounded-lg px-3 py-1 font-display text-xl font-extrabold text-white tracking-wide focus:outline-none focus:border-amber-400 cursor-pointer"
+                  className="w-full sm:w-auto max-w-full min-w-0 bg-[#111A2B] hover:bg-[#162238] border border-amber-400/45 rounded-lg px-2.5 sm:px-3 py-1 font-display text-base sm:text-xl font-extrabold text-white tracking-wide focus:outline-none focus:border-amber-400 cursor-pointer truncate"
                 >
                   {standings.map((row) => {
                     const t = effectiveTeamMap[row.teamId] ?? NFL_TEAM_MAP[row.teamId];
@@ -1407,7 +1401,7 @@ export default function App() {
                   Controlling All {standings.length} Active Teams
                 </span>
               </div>
-              <div className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2 font-mono-num">
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num">
                 <span>Week {campaign.week}</span>
                 <span aria-hidden="true">·</span>
                 <span>
@@ -1417,8 +1411,8 @@ export default function App() {
                 <span className="text-amber-400 font-semibold">
                   {playerStanding.territories}/{totalTerritories} Regions
                 </span>
-                <span aria-hidden="true">·</span>
-                <span>
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
+                <span className="hidden sm:inline">
                   {playerStanding.counties.toLocaleString()} / {totalUSCounties.toLocaleString()} Counties
                 </span>
               </div>
@@ -1426,14 +1420,14 @@ export default function App() {
           </div>
 
           {/* Map Layer Mode Filter, Spinners, Free Agency & Audio Toggle */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
             <button
               type="button"
               onClick={() => {
                 soundEngine.playClick();
                 setSpinnerMode('TARGET');
               }}
-              className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               <Dices className="w-3.5 h-3.5" />
               <span>Spin Target</span>
@@ -1445,13 +1439,13 @@ export default function App() {
                 soundEngine.playClick();
                 setSpinnerMode('FRANCHISE');
               }}
-              className="px-3.5 py-2 rounded-lg bg-[#172338] hover:bg-[#1F2F4B] text-amber-300 font-semibold text-xs border border-amber-400/35 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-2 rounded-lg bg-[#172338] hover:bg-[#1F2F4B] text-amber-300 font-semibold text-xs border border-amber-400/35 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               <Dices className="w-3.5 h-3.5" />
               <span>
                 {NFL_TEAMS.length - (campaign.eliminatedTeams?.length ?? 0) === NFL_TEAMS.length
                   ? '32-Team Wheel'
-                  : `Team Wheel (${Math.max(
+                  : `Wheel (${Math.max(
                       0,
                       NFL_TEAMS.length - (campaign.eliminatedTeams?.length ?? 0)
                     )}/32)`}
@@ -1465,7 +1459,7 @@ export default function App() {
                 setFaTargetTeamId(campaign.playerTeamId);
                 setSidebarTab('FREE_AGENCY');
               }}
-              className={`px-3.5 py-2 rounded-lg font-semibold text-xs border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+              className={`px-2.5 sm:px-3.5 py-2 rounded-lg font-semibold text-xs border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
                 sidebarTab === 'FREE_AGENCY'
                   ? 'bg-emerald-600 text-white border-emerald-400'
                   : availableSigningPicks > 0
@@ -1476,17 +1470,26 @@ export default function App() {
               <UserPlus className="w-3.5 h-3.5" />
               <span>
                 {availableSigningPicks > 0
-                  ? `Free Agency · ${availableSigningPicks} ${availableSigningPicks === 1 ? 'Pick' : 'Picks'}`
-                  : `Free Agency (${freeAgents.length})`}
+                  ? `FA · ${availableSigningPicks} ${availableSigningPicks === 1 ? 'Pick' : 'Picks'}`
+                  : `FA (${freeAgents.length})`}
               </span>
             </button>
 
-            <div className="flex items-center gap-1 p-1 bg-[#111A2B] border border-white/10 rounded-lg">
+            <button
+              type="button"
+              onClick={() => setMuted(soundEngine.toggleMute())}
+              className="p-2 rounded-lg bg-[#111A2B] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
+              aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+            >
+              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+
+            <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 bg-[#111A2B] border border-white/10 rounded-lg min-w-0">
               {(
                 [
-                  { id: 'EMPIRES', label: 'Current Empires' },
-                  { id: 'ORIGINAL', label: 'Home States' },
-                  { id: 'STRENGTH', label: 'Madden 27 OVR' },
+                  { id: 'EMPIRES', label: 'Empires', fullLabel: 'Current Empires' },
+                  { id: 'ORIGINAL', label: 'Home States', fullLabel: 'Home States' },
+                  { id: 'STRENGTH', label: 'Team OVR', fullLabel: 'Madden 27 OVR' },
                 ] as const
               ).map((mode) => (
                 <button
@@ -1496,25 +1499,17 @@ export default function App() {
                     soundEngine.playClick();
                     setDisplayMode(mode.id);
                   }}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap truncate cursor-pointer ${
                     displayMode === mode.id
                       ? 'bg-amber-500 text-slate-950 font-semibold'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {mode.label}
+                  <span className="sm:hidden">{mode.label}</span>
+                  <span className="hidden sm:inline">{mode.fullLabel}</span>
                 </button>
               ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => setMuted(soundEngine.toggleMute())}
-              className="p-2 rounded-lg bg-[#111A2B] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
-              aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-            >
-              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
           </div>
         </section>
 
@@ -1627,7 +1622,7 @@ export default function App() {
           </div>
 
           {/* Right 4 Columns: Tactical Command / Rosters / Free Agency / Standings / Log */}
-          <aside className="lg:col-span-4 bg-[#111A2B] border border-white/10 rounded-xl p-5 flex flex-col gap-4">
+          <aside className="lg:col-span-4 min-w-0 bg-[#111A2B] border border-white/10 rounded-xl p-3.5 sm:p-5 flex flex-col gap-4">
             {/* Mobile Tab Switcher */}
             <div className="flex md:hidden items-center gap-1 p-1 bg-[#0B111B] rounded-lg border border-white/10 overflow-x-auto">
               {(
@@ -2774,8 +2769,6 @@ export default function App() {
           })}
         </div>
       </nav>
-
-      <OfflineIndicator />
     </div>
   );
 }

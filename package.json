@@ -12,9 +12,6 @@
     "android:sync": "npm run build && rm -rf android/app/src/main/assets/www && mkdir -p android/app/src/main/assets/www && cp -R dist/. android/app/src/main/assets/www/"
   },
   "dependencies": {
-    "@capacitor/android": "7",
-    "@capacitor/cli": "7",
-    "@capacitor/core": "7",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/d3-geo": "^3.1.1",
@@ -44,7 +41,6 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "vite-plugin-pwa": "^2.0.0"
+    "typescript": "^7.0.2"
   }
 }

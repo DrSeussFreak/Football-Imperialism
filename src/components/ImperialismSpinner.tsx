@@ -348,7 +348,7 @@ export const ImperialismSpinner: React.FC<ImperialismSpinnerProps> = ({
               </div>
 
               {count === 0 ? (
-                <div className="w-[340px] h-[340px] rounded-full bg-[#111A2B] border-2 border-dashed border-white/15 flex flex-col items-center justify-center text-center p-6">
+                <div className="w-full max-w-[300px] aspect-square rounded-full bg-[#111A2B] border-2 border-dashed border-white/15 flex flex-col items-center justify-center text-center p-6">
                   <p className="text-sm font-semibold text-white mb-2">
                     {mode === 'TARGET'
                       ? 'No Bordering Targets Available'

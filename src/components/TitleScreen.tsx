@@ -4,7 +4,6 @@ import { NFL_TEAMS } from '../data/nflTeams';
 import { CampaignState, Conference, Difficulty, NFLTeam, QuarterLength } from '../types/game';
 import { soundEngine } from '../utils/soundEngine';
 import { BrandLogo } from './BrandLogo';
-import { PWAInstallButton } from './PWAInstallButton';
 import { TeamCrest } from './TeamCrest';
 
 const HERO_STADIUM_IMG = '/src/assets/images/hero_stadium_night_1797132572710.jpg';
@@ -53,7 +52,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     : 0;
 
   return (
-    <div className="min-h-screen bg-[#0B111B] text-slate-100 flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#0B111B] text-slate-100 flex flex-col">
       {/* Cinematic Hero Header with Night Stadium Backdrop */}
       <section className="relative overflow-hidden border-b border-white/10">
         {!imgError ? (
@@ -69,25 +68,22 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B111B] via-[#0B111B]/72 to-[#0B111B]/55" />
 
-        <div className="relative max-w-[1320px] mx-auto px-6 py-10 lg:py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-2xl flex items-start gap-5">
+        <div className="relative max-w-[1320px] mx-auto px-4 sm:px-6 py-7 sm:py-10 lg:py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
+          <div className="max-w-2xl flex items-start gap-4 sm:gap-5 min-w-0">
             <BrandLogo size={88} className="shadow-2xl border-amber-400/40 hidden sm:block" />
-            <div>
-              <div className="text-xs font-medium text-amber-400 tracking-wide mb-2">
-                Playable Gridiron Football · Risk-Style US Territory Conquest
+            <div className="min-w-0">
+              <div className="text-xs font-medium text-amber-400 tracking-wide mb-1.5">
+                Playable 3D Gridiron · US Territory Conquest
               </div>
-              <div className="flex items-center gap-3">
-                <BrandLogo size={52} className="sm:hidden border-amber-400/40" />
-                <h1 className="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-white leading-[0.98] [text-wrap:balance]">
+              <div className="flex items-center gap-3 min-w-0">
+                <BrandLogo size={48} className="sm:hidden border-amber-400/40" />
+                <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[0.98] [text-wrap:balance] min-w-0">
                   FOOTBALL IMPERIALISM
                 </h1>
               </div>
-              <p className="text-slate-300 text-base mt-3 max-w-xl leading-relaxed">
-                Control all 32 NFL franchises at once on a live US conquest map. Switch teams anytime, play Madden-style border battles, claim empty states for Free Agency picks, and watch every losing team&apos;s entire roster drop into Free Agency.
+              <p className="text-slate-300 text-sm sm:text-base mt-2.5 sm:mt-3 max-w-xl leading-relaxed">
+                Control all 32 NFL franchises at once on a live US conquest map. Switch teams anytime, play 3D Madden-style border battles, claim empty states for Free Agency picks, and watch every losing team&apos;s roster enter Free Agency.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                <PWAInstallButton />
-              </div>
             </div>
           </div>
 
@@ -124,11 +120,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </section>
 
       {/* Main Franchise Selection & Campaign Setup Workspace */}
-      <main className="flex-1 max-w-[1320px] w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <main className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start min-w-0">
         {/* Left 8 Cols: 32 NFL Franchises Selector */}
-        <section className="lg:col-span-8">
+        <section className="lg:col-span-8 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
+            <div className="min-w-0">
               <h2 className="font-display text-2xl font-bold text-white tracking-wide">
                 Choose Starting Team (Control All 32 Anytime)
               </h2>
@@ -137,7 +133,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               {/* Conference Segmented Filter */}
               <div className="flex items-center gap-1 p-1 bg-[#131C2D] border border-white/10 rounded-lg">
                 {(['ALL', 'AFC', 'NFC'] as const).map((tab) => (
@@ -160,14 +156,14 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               </div>
 
               {/* Search Input */}
-              <div className="relative">
+              <div className="relative flex-1 sm:flex-none">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter team..."
-                  className="pl-8 pr-3 py-1.5 rounded-lg bg-[#131C2D] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60 w-40"
+                  className="pl-8 pr-3 py-1.5 rounded-lg bg-[#131C2D] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60 w-full sm:w-40"
                 />
               </div>
             </div>

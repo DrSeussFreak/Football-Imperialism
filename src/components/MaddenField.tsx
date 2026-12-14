@@ -283,6 +283,7 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
     if (typeof window === 'undefined') return false;
     return (
       navigator.userAgent.includes('FootballImperialismAndroid') ||
+      window.location.search.includes('androidPreview=1') ||
       window.matchMedia('(pointer: coarse)').matches ||
       navigator.maxTouchPoints > 0
     );
@@ -2818,58 +2819,58 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
   const isGoalToGo = firstDownX >= 110;
 
   return (
-    <div className="min-h-screen bg-[#0B111B] text-slate-100 flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#0B111B] text-slate-100 flex flex-col">
       {/* Broadcast Scorebug Header */}
-      <header className="border-b border-white/10 bg-[#0E1624] px-4 lg:px-6 py-3">
-        <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <header className="border-b border-white/10 bg-[#0E1624] px-3 lg:px-6 py-2.5 sm:py-3 safe-top">
+        <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 min-w-0">
           {/* Scorebug Matchup */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <BrandLogo size={34} className="hidden sm:block border-amber-400/40" />
-            <div className="flex items-center gap-2.5">
-              <TeamCrest team={playerTeam} size={34} />
+            <div className="flex items-center gap-2">
+              <TeamCrest team={playerTeam} size={30} />
               <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display text-lg font-bold tracking-wide text-white leading-none">
+                <div className="flex items-center gap-1">
+                  <span className="font-display text-base sm:text-lg font-bold tracking-wide text-white leading-none">
                     {playerTeam.abbr}
                   </span>
                   {possession === 'PLAYER' && (
-                    <span className="text-[11px] font-semibold text-amber-400">BALL</span>
+                    <span className="text-[10px] font-semibold text-amber-400">BALL</span>
                   )}
                 </div>
-                <span className="text-xs text-slate-400">You · OVR {Math.round((effPlayerOff + effPlayerDef) / 2)}</span>
+                <span className="text-[11px] sm:text-xs text-slate-400">You · {Math.round((effPlayerOff + effPlayerDef) / 2)}</span>
               </div>
-              <span className="font-display text-3xl font-extrabold text-white font-mono-num ml-1 min-w-[30px] text-right">
+              <span className="font-display text-2xl sm:text-3xl font-extrabold text-white font-mono-num ml-0.5 min-w-[24px] text-right">
                 {playerScore}
               </span>
             </div>
 
-            <div className="h-8 w-px bg-white/10" />
+            <div className="h-7 w-px bg-white/10" />
 
-            <div className="flex items-center gap-2.5">
-              <span className="font-display text-3xl font-extrabold text-white font-mono-num mr-1 min-w-[30px] text-left">
+            <div className="flex items-center gap-2">
+              <span className="font-display text-2xl sm:text-3xl font-extrabold text-white font-mono-num mr-0.5 min-w-[24px] text-left">
                 {opponentScore}
               </span>
               <div className="text-right">
-                <div className="flex items-center justify-end gap-1.5">
+                <div className="flex items-center justify-end gap-1">
                   {possession === 'OPPONENT' && (
-                    <span className="text-[11px] font-semibold text-amber-400">BALL</span>
+                    <span className="text-[10px] font-semibold text-amber-400">BALL</span>
                   )}
-                  <span className="font-display text-lg font-bold tracking-wide text-white leading-none">
+                  <span className="font-display text-base sm:text-lg font-bold tracking-wide text-white leading-none">
                     {opponentTeam.abbr}
                   </span>
                 </div>
-                <span className="text-xs text-slate-400">Rival · OVR {opponentTeam.ovr}</span>
+                <span className="text-[11px] sm:text-xs text-slate-400">CPU · {opponentTeam.ovr}</span>
               </div>
-              <TeamCrest team={opponentTeam} size={34} />
+              <TeamCrest team={opponentTeam} size={30} />
             </div>
           </div>
 
           {/* Center Broadcast Game Situation */}
-          <div className="flex items-center gap-4 text-sm bg-[#141F32] border border-white/10 rounded-lg px-4 py-2">
-            <span className="font-display font-bold text-amber-400 text-base tracking-wide">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-xs sm:text-sm bg-[#141F32] border border-white/10 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 max-w-full overflow-x-auto">
+            <span className="font-display font-bold text-amber-400 text-sm sm:text-base tracking-wide">
               {quarter <= 4 ? `Q${quarter}` : 'OT'}
             </span>
-            <span className="font-mono-num font-bold text-white text-base">
+            <span className="font-mono-num font-bold text-white text-sm sm:text-base">
               {formatClock(clock)}
             </span>
             <span className="text-slate-600" aria-hidden="true">|</span>
@@ -3100,35 +3101,35 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
 
           {/* Madden Bottom-Center Broadcast Scorebug Strip */}
           {phase !== 'GAME_OVER' && phase !== 'PAT_CHOICE' && phase !== 'KICK_METER' && (
-            <div className="pointer-events-none absolute bottom-3 inset-x-0 flex justify-center px-3">
-              <div className="flex items-center bg-[#070C16]/92 border border-white/15 rounded-md overflow-hidden shadow-2xl text-xs">
-                <div className="flex items-center justify-center px-2 py-1 bg-[#0B111B] border-r border-white/15">
+            <div className="pointer-events-none absolute bottom-3 inset-x-0 flex justify-center px-2">
+              <div className="flex items-center max-w-full bg-[#070C16]/92 border border-white/15 rounded-md overflow-hidden shadow-2xl text-[11px] sm:text-xs">
+                <div className="hidden sm:flex items-center justify-center px-2 py-1 bg-[#0B111B] border-r border-white/15">
                   <BrandLogo size={24} rounded="md" className="border-amber-400/40" />
                 </div>
                 <div
-                  className="flex items-center gap-2 px-3 py-1.5 font-display font-extrabold text-sm tracking-wide text-white"
+                  className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 font-display font-extrabold text-xs sm:text-sm tracking-wide text-white"
                   style={{ backgroundColor: playerTeam.primaryColor }}
                 >
                   <span>{playerTeam.abbr}</span>
-                  <span className="font-mono-num text-base">{playerScore}</span>
+                  <span className="font-mono-num text-sm sm:text-base">{playerScore}</span>
                 </div>
                 <div
-                  className="flex items-center gap-2 px-3 py-1.5 font-display font-extrabold text-sm tracking-wide text-white border-r border-white/15"
+                  className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 font-display font-extrabold text-xs sm:text-sm tracking-wide text-white border-r border-white/15"
                   style={{ backgroundColor: opponentTeam.primaryColor }}
                 >
                   <span>{opponentTeam.abbr}</span>
-                  <span className="font-mono-num text-base">{opponentScore}</span>
+                  <span className="font-mono-num text-sm sm:text-base">{opponentScore}</span>
                 </div>
-                <div className="flex items-center gap-2.5 px-3 py-1.5 text-slate-200 font-semibold">
-                  <span className="text-amber-400 font-display font-bold text-sm">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1 sm:py-1.5 text-slate-200 font-semibold whitespace-nowrap">
+                  <span className="text-amber-400 font-display font-bold text-xs sm:text-sm">
                     {quarter <= 4 ? `Q${quarter}` : 'OT'}
                   </span>
                   <span className="font-mono-num text-white">{formatClock(clock)}</span>
                   <span className="text-slate-600">|</span>
-                  <span className="font-display font-bold tracking-wide text-amber-300 text-sm uppercase">
+                  <span className="font-display font-bold tracking-wide text-amber-300 text-xs sm:text-sm uppercase">
                     {isTwoPointTry
-                      ? '2-PT TRY'
-                      : `${getDownOrdinal(down)} & ${isGoalToGo ? 'GOAL' : yardsToGo}`}
+                      ? '2-PT'
+                      : `${getDownOrdinal(down)} & ${isGoalToGo ? 'GL' : yardsToGo}`}
                   </span>
                   <span className="hidden sm:inline text-slate-400 font-mono-num">
                     {formatYardLine(ballX)}
@@ -3289,7 +3290,7 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
                   onClick={executeKick}
                   className="w-full py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
                 >
-                  Kick Ball (Space)
+                  {touchControlsEnabled ? 'Tap to Kick Ball' : 'Kick Ball (Space)'}
                 </button>
               </div>
             </div>
@@ -3319,7 +3320,7 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
                 </div>
 
                 {/* Quarter-by-quarter box score */}
-                <div className="grid grid-cols-6 gap-2 text-xs font-mono-num bg-[#0B111B] rounded-lg p-3 mb-4 text-center">
+                <div className="grid grid-cols-6 gap-1 sm:gap-2 text-[11px] sm:text-xs font-mono-num bg-[#0B111B] rounded-lg p-2.5 sm:p-3 mb-4 text-center">
                   <div className="text-left text-slate-400 font-sans">Team</div>
                   <div className="text-slate-400">Q1</div>
                   <div className="text-slate-400">Q2</div>
@@ -3409,14 +3410,22 @@ export const MaddenField: React.FC<MaddenFieldProps> = ({
                     ? 'Offensive Playbook'
                     : 'Defensive Schemes'}
               </span>
-              <span className="text-xs text-slate-400">
-                {isIntReturnActive
-                  ? possession === 'OPPONENT'
-                    ? 'WASD/Arrows run · Space sprint · E juke · Q spin · F stiff arm · Z slide · C dive · V cam'
-                    : 'WASD/Arrows chase · X/Tab switch · Space dive · E hit stick · V cam'
-                  : possession === 'PLAYER'
-                    ? 'WASD/Arrows move · 1–4 pass · R pump · Space sprint · E juke · Q spin · F stiff arm · Z slide · C dive · V cam'
-                    : 'WASD/Arrows move · X/Tab switch · Space dive · E hit stick · F swat · V cam'}
+              <span className="text-[11px] sm:text-xs text-slate-400">
+                {touchControlsEnabled
+                  ? isIntReturnActive
+                    ? possession === 'OPPONENT'
+                      ? 'Thumbstick run · Tap Sprint, Juke, Spin & Dive'
+                      : 'Thumbstick chase · Tap Switch, Hit Stick & Dive'
+                    : possession === 'PLAYER'
+                      ? 'Thumbstick move · Tap WR icons to pass · Sprint, Juke & Spin'
+                      : 'Thumbstick move · Tap Switch, Hit Stick, Dive & Swat'
+                  : isIntReturnActive
+                    ? possession === 'OPPONENT'
+                      ? 'WASD/Arrows run · Space sprint · E juke · Q spin · F stiff arm · Z slide · C dive · V cam'
+                      : 'WASD/Arrows chase · X/Tab switch · Space dive · E hit stick · V cam'
+                    : possession === 'PLAYER'
+                      ? 'WASD/Arrows move · 1–4 pass · R pump · Space sprint · E juke · Q spin · F stiff arm · Z slide · C dive · V cam'
+                      : 'WASD/Arrows move · X/Tab switch · Space dive · E hit stick · F swat · V cam'}
               </span>
             </div>
 
